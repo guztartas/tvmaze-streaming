@@ -1,0 +1,22 @@
+{
+  "name": "tvmaze-streaming",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "npm --workspace packages/shared run build && concurrently -k \"npm --workspace packages/shared run dev\" \"npm --workspace apps/server run dev\" \"npm --workspace apps/web run dev\"",
+    "build": "npm --workspace packages/shared run build && npm --workspace apps/web run build && npm --workspace apps/server run build",
+    "start": "npm --workspace apps/server run start",
+    "test": "npm --workspace packages/shared run test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0",
+    "typescript": "5.9.3"
+  }
+}
